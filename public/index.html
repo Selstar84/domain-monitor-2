@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Monitor - Track Domain Availability</title>
+  <meta name="description" content="Monitor domain name availability with continuous checking and real-time notifications">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🌐 Domain Monitor</h1>
+      <p>Track domain availability with continuous monitoring and instant notifications</p>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">Total Domains</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Available</div>
+        <div class="stat-value accent" id="stat-available">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Registered</div>
+        <div class="stat-value" id="stat-registered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Checking</div>
+        <div class="stat-value" id="stat-checking">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">API Calls Today</div>
+        <div class="stat-value" id="stat-api-calls">0</div>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button class="btn btn-primary" id="btn-add-domain">
+        <span>➕</span> Add Domain
+      </button>
+      <button class="btn btn-secondary" id="btn-bulk-import">
+        <span>📋</span> Bulk Import
+      </button>
+      <button class="btn btn-secondary" id="btn-check-now">
+        <span>🔍</span> Check Now
+      </button>
+      <button class="btn btn-secondary" id="btn-refresh">
+        <span>🔄</span> Refresh
+      </button>
+    </div>
+
+    <!-- Add Domain Section -->
+    <section class="add-domain-section" id="add-domain-section" style="display: none;">
+      <h2>Add New Domain</h2>
+      <form id="add-domain-form">
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="domain-input">Domain Name</label>
+            <input 
+              type="text" 
+              id="domain-input" 
+              class="input" 
+              placeholder="example.com"
+              required
+            >
+          </div>
+          <button type="submit" class="btn btn-primary">Add Domain</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Domain List -->
+    <section class="domain-list-section">
+      <div class="section-header">
+        <h2>Monitored Domains</h2>
+        <span class="text-muted text-small" id="last-updated">Last updated: Never</span>
+      </div>
+      
+      <div id="domain-list-container">
+        <table class="domain-table" id="domain-table">
+          <thead>
+            <tr>
+              <th>Domain Name</th>
+              <th>Status</th>
+              <th>Last Checked</th>
+              <th>Date Added</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="domain-table-body">
+            <!-- Domains will be inserted here -->
+          </tbody>
+        </table>
+        
+        <div class="empty-state" id="empty-state">
+          <div class="empty-state-icon">🌐</div>
+          <h3>No domains yet</h3>
+          <p class="text-muted">Add your first domain to start monitoring</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bulk Import Modal -->
+  <div class="modal" id="bulk-import-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Bulk Import Domains</h3>
+        <button class="close-modal" id="close-bulk-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="bulk-domains-input">Enter domains (one per line)</label>
+          <textarea 
+            id="bulk-domains-input" 
+            class="textarea" 
+            placeholder="example.com&#10;another-domain.com&#10;test-domain.net"
+          ></textarea>
+        </div>
+        <p class="text-muted text-small mb-md">
+          💡 Tip: You can paste a list of domains, one per line. Invalid domains will be skipped.
+        </p>
+        <div class="action-bar">
+          <button class="btn btn-primary" id="btn-import-domains">
+            <span>📥</span> Import Domains
+          </button>
+          <button class="btn btn-secondary" id="btn-cancel-import">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="notification-toast" id="notification-toast">
+    <div class="notification-header">
+      <span class="notification-title" id="notification-title">Notification</span>
+      <button class="close-modal" id="close-notification">&times;</button>
+    </div>
+    <div class="notification-body" id="notification-body">
+      Notification message
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
